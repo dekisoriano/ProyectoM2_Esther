@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS authors (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100) NOT NULL CHECK (TRIM(name) <> ''),
+  email VARCHAR(255) NOT NULL UNIQUE,
+  bio TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS posts (
+  id SERIAL PRIMARY KEY,
+  author_id INTEGER NOT NULL,
+  title VARCHAR(200) NOT NULL CHECK (TRIM(title) <> ''),
+  content TEXT NOT NULL CHECK (TRIM(content) <> ''),
+  published BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+  FOREIGN KEY (author_id)
+    REFERENCES authors(id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_posts_author_id
+ON posts(author_id);
