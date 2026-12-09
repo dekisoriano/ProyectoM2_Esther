@@ -1,4 +1,5 @@
 import express from 'express';
+import authorsRoutes from './routes/authors.routes.js';
 
 const app = express();
 
@@ -10,5 +11,7 @@ app.get('/', (req, res) => {
         message: 'Bienvenido a la API de Miniblog'
     });
 });
+
+app.use('/authors', authorsRoutes);
 
 export default app;
