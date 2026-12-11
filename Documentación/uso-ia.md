@@ -68,3 +68,38 @@ Implementar los cinco endpoints correspondientes a la gestión de autores median
 ### Aplicación de la IA
 
 Utilicé la IA como herramienta de acompañamiento durante el desarrollo, para comprender la estructura del backend, identificar errores, corregir el código y realizar pruebas manuales de funcionamiento.
+
+## Día 3 — CRUD de publicaciones
+
+### Objetivo
+
+Implementar los seis endpoints correspondientes a las publicaciones, incluyendo su relación con los autores mediante PostgreSQL.
+
+### Prompts y consultas realizadas a la IA
+
+- Solicitud de orientación para implementar el CRUD de publicaciones utilizando Express y PostgreSQL.
+- Ayuda para implementar consultas JOIN y obtener las publicaciones junto con los datos de sus autores.
+- Resolución del error de importación del controlador de publicaciones.
+- Resolución del error `TypeError: postsService.getAuthorById is not a function`.
+- Resolución del error relacionado con la exportación de la función `getPost`.
+- Orientación para validar los campos obligatorios, valores booleanos e identificadores.
+- Generación de comandos curl para realizar pruebas manuales de los endpoints.
+
+### Resultados obtenidos
+
+- Implementación de los seis endpoints de publicaciones.
+- Consultas SQL parametrizadas para prevenir inyecciones SQL.
+- Uso de JOIN para relacionar publicaciones y autores.
+- Validación de la existencia de autores antes de crear o actualizar publicaciones.
+- Manejo de códigos HTTP 200, 201, 204, 400, 404 y 500.
+- Pruebas manuales de creación, consulta, actualización y eliminación de publicaciones.
+
+### Aplicación de los resultados
+
+Las sugerencias de la IA se utilizaron como guía para implementar los servicios, controladores y rutas. El código fue incorporado al proyecto y se realizaron pruebas manuales mediante curl para comprobar su funcionamiento.
+
+Los errores encontrados durante el desarrollo fueron corregidos mediante la revisión de las importaciones, exportaciones y nombres de las funciones.
+
+### Estado final
+
+Los once endpoints de la API se encuentran implementados. Queda pendiente la centralización de validaciones, el manejo de errores mediante middlewares, las pruebas automatizadas y la documentación OpenAPI.

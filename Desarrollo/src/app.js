@@ -1,5 +1,6 @@
 import express from 'express';
 import authorsRoutes from './routes/authors.routes.js';
+import postsRoutes from './routes/posts.routes.js';
 
 const app = express();
 
@@ -13,5 +14,6 @@ app.get('/', (req, res) => {
 });
 
 app.use('/authors', authorsRoutes);
+app.use('/posts', postsRoutes)
 
 export default app;
